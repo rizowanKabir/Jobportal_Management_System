@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .dashboard-bg {
+    background: url('/static/images/dashboard.jpg') no-repeat center center / cover;
+    min-height: 100vh;
+    width: 100%;
+  }
+  .content-box {
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    color: #000; /* Text color black */
+    text-shadow: none;
+  }
+  .info-box {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+</style>
+
+<div class="dashboard-bg d-flex justify-content-center align-items-center">
+  <div class="content-box">
+    <h1 class="fw-bold mb-4">Dashboard</h1>
+
+    <div class="info-box">
+      <h4 class="fw-semibold">Welcome</h4>
+      <p class="fs-5">{{ user.username }}</p>
+    </div>
+
+    <div class="info-box">
+      <h4 class="fw-semibold">User Type</h4>
+      <p class="fs-5">{{ user.UserType }}</p>
+    </div>
+
+    <div class="mt-4">
+      <a href="{% url 'profile' %}" class="btn btn-dark px-4 py-2 shadow">Go to Profile</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>This is Job List</h1>
+<table>
+  <tr>
+    <th>Job Title</th>
+    <th>Company Name</th>
+    <th>Designation</th>
+    <th>Salary</th>
+    <th>Deadline</th>
+    <th>Action</th>
+  </tr>
+    {% for i in job_data %}
+    <tr>
+        <td>{{i.JobTitle}}</td>
+        <td>{{i.CompanyName}}</td>
+        <td>{{i.Designation}}</td>
+        <td>{{i.Salary}}</td>
+        <td>{{i.Deadline}}</td>
+        <td>
+    {% if user.UserType == 'Recruiter' %}
+        <a href="{% url 'edit_job' i.id %}"
+           style="padding:5px 12px; margin-right:6px; font-size:13px; 
+                  border-radius:5px; text-decoration:none; color:white; 
+                  background:#4dabf7;">
+           Edit
+        </a>
+
+        <a href="{% url 'delete_job' i.id %}"
+           style="padding:5px 12px; margin-right:6px; font-size:13px; 
+                  border-radius:5px; text-decoration:none; color:white; 
+                  background:#fa5252;">
+           Delete
+        </a>
+    {% endif %}
+
+       <a href="{% url 'view_job' i.id %}"
+       style="padding:5px 12px; margin-right:6px; font-size:13px; 
+              border-radius:5px; text-decoration:none; color:white; 
+              background:#40c057;">
+       View
+       </a>
+     </td>
+
+    </tr>
+    {% endfor %}
+</table>    
+{% endblock %}

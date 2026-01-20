@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; margin-top: 50px;">
+    <div style="
+        background-color: #fff; 
+        padding: 30px 40px; 
+        border-radius: 10px; 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+        width: 600px;">
+        
+        <h1 style="text-align: center; margin-bottom: 25px; color: #333;">
+            Job Details
+        </h1>
+
+        <div style="line-height: 1.8; font-size: 16px; color: #444;">
+
+            <p><strong>Job Title:</strong> {{ view_job_data.JobTitle }}</p>
+
+            <p><strong>Company Name:</strong> {{ view_job_data.CompanyName }}</p>
+
+            <p><strong>Company Address:</strong> {{ view_job_data.CompanyAddress }}</p>
+
+            <p><strong>Designation:</strong> {{ view_job_data.Designation }}</p>
+
+            <p><strong>Job Description:</strong></p>
+            <div style="
+                background: #f7f7f7;
+                padding: 15px; 
+                border-radius: 6px; 
+                margin-bottom: 15px;">
+                {{ view_job_data.JobDescription }}
+            </div>
+
+            <p><strong>Salary:</strong> {{ view_job_data.Salary }}</p>
+
+            <p><strong>Experience Required:</strong> {{ view_job_data.Experience }}</p>
+
+            <p><strong>Deadline:</strong> {{ view_job_data.Deadline }}</p>
+
+        </div>
+
+        <div style="margin-top: 20px; display: flex; justify-content: center;">
+            <a href="{% url 'job_list' %}" style="
+                padding: 10px 20px;
+                background-color: #007BFF;
+                color: white;
+                text-decoration: none;
+                border-radius: 6px;">
+                Back to Job List
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

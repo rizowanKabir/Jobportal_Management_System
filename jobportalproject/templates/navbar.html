@@ -1,0 +1,15 @@
+<div class="topnav">
+  <a href="{% url 'dashboard' %}">Dashboard</a>
+
+  {% if user.UserType == 'Recruiter' %}
+  <a href="{% url 'add_job' %}">Add Job</a>
+    
+
+  {% elif user.UserType == 'Seeker' %}
+  <a href="{% url 'applied_job' %}">Applied Job</a>
+  {% endif %}
+    <a href="{% url 'job_list' %}">Job List</a>
+
+  <a href="{% url 'profile' %}">Profile</a>
+  <a href="{% url 'logout_page' %}">Log Out</a>
+</div>

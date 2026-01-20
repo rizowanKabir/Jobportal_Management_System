@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="text-align:center;">Profile</h1>
+
+<div style="display: flex; justify-content: center; margin-top: 50px;">
+    <div style="
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        width: 600px;
+        text-align: center;
+
+    ">
+        
+        <!-- Profile Image -->
+        <div>
+            {% if profile_data.ProfileImage %}
+                <img src="{{ profile_data.ProfileImage.url }}" alt="Profile Image" 
+                     style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+            {% else %}
+                <img src="/static/default-profile.png" alt="Profile Image" 
+                     style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+            {% endif %}
+        </div>
+
+        <h2 style="margin-top: 20px; color: #333; font-size: 24px;">
+            {{ profile_data.FullName }}
+        </h2>
+
+        <p style="color: #777; margin-top: -5px; font-size: 16px;">
+            {{ profile_data.UserType }}
+        </p>
+
+        <hr style="margin: 25px 0; border: none; height: 1px; background: #e0e0e0;">
+
+        <div class="button-container">
+        <style>
+        .button {
+         border: none;
+         color: white;
+         padding: 15px 32px;
+         text-align: center;
+         text-decoration: none;
+         display: inline-block;
+         font-size: 16px;
+         margin: 4px 2px;
+         cursor: pointer;
+        }
+
+        .button1 {background-color: #04AA6D;} /* Green */
+        .button2 {background-color: #008CBA;} /* Blue */
+        .button3 {background-color: #f44336;} /* Red */ 
+        </style>
+          <a href=""  class="button button1">Edit Profile</a>
+          {% if user.UserType == 'Recruiter' %}
+            <a href="{% url 'job_list' %}"  class="button button2">Posted Job</a>
+          {% else %}
+           <a href=""  class="button button3">Applied Job</a>
+          {% endif %}
+        </div>
+
+        <div style="text-align: left; line-height: 1.8; font-size: 16px; color: #444;">
+
+            <p><strong>Username:</strong> {{ profile_data.username }}</p>
+
+            <p><strong>Email:</strong> {{ profile_data.email }}</p>
+
+            <p><strong>Address:</strong> {{ profile_data.Address }}</p>
+
+            {% if user.recruiter_profile %}
+            <p><strong>Company Name:</strong> {{ user.recruiter_profile.CompanyName }}</p>
+            <p><strong>Company Address:</strong> {{ user.recruiter_profile.CompanyAddress }}</p>
+             {% else %}
+            <p><strong>Skills:</strong> {{ user.seeker_profile.Skills }}</p>
+            <p><strong>Work Experience:</strong> {{ user.seeker_profile.Work_Experience }}</p>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{% url 'profile' %}" 
+               style="
+                   padding: 10px 20px;
+                   background-color: #007BFF;
+                   color: white;
+                   border-radius: 6px;
+                   text-decoration: none;
+                   font-size: 16px;">
+                Edit Profile
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
